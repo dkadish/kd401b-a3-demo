@@ -1,0 +1,7 @@
+# Link checker config (picked up automatically by lychee in CI).
+
+# Formspree form endpoints only accept POST. lychee requests links with GET,
+# so they return "405 Method Not Allowed" even though the form works fine.
+exclude = [
+  '^https://formspree\.io/f/',
+]
