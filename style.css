@@ -3,6 +3,15 @@
    type variables (type.css or reading.css) to the page's elements.
    This file never changes when the user switches mode. */
 
+/* Box model: width and height include the padding and border,
+   like boxes in Figma. Put this at the top of every stylesheet. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   background-color: var(--bg);
 }
@@ -88,9 +97,46 @@ a:hover {
 }
 
 /* Bullets in the link lists take the link colour, as in the Figma file */
-nav li,
 aside li {
   color: var(--link);
+}
+
+/* Keyboard focus: a clear outline on everything you can tab to */
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Skip link: off screen until a keyboard user tabs to it */
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -10rem;
+  padding: 0.5rem 1rem;
+  background-color: var(--bg);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Navigation: one line of Flexbox turns the list into a row */
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+/* The current page, styled from the same attribute screen readers use */
+nav a[aria-current="page"] {
+  color: var(--heading);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 /* Quotes and images */
@@ -118,4 +164,275 @@ button {
 button:hover {
   color: var(--link-hover);
   border-color: var(--link-hover);
+}
+
+/* Icons (v0.3)
+   Inline Lucide SVGs. stroke="currentColor" in the HTML makes each icon
+   take the colour of the text next to it, in light and dark mode.
+   20px beside body and h4 text, 40px for the success message. */
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.icon-large {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* The radio buttons behind the filter chips: hidden on screen, but still
+   there for screen readers and the keyboard. */
+
+.chip-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Project filter (v0.3)
+   Figma: "Project filter / All selected" and "Code selected". */
+
+.filter {
+  border: none;
+  padding: 0;
+  margin: var(--space) 0;
+}
+
+/* "Show projects in": the h4 text style, in the muted colour */
+.filter legend {
+  padding: 0;
+  margin-bottom: var(--space);
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-h4);
+  font-size: var(--size-h4);
+  line-height: var(--line-h4);
+}
+
+/* The chips: a Flexbox row that wraps onto a new line when it runs out of room */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-h4);
+  font-size: var(--size-h4);
+  line-height: var(--line-h4);
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--primary);
+}
+
+/* The check mark only shows on the selected chip */
+.chip .icon-check {
+  display: none;
+}
+
+/* Selected chip: filled AND a check mark, so the state isn't shown by
+   colour alone. ":checked + .chip" means "the label right after a checked
+   radio button". */
+.chip-input:checked + .chip {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.chip-input:checked + .chip .icon-check {
+  display: block;
+}
+
+/* The radio button is hidden, so show its keyboard focus on the chip */
+.chip-input:focus-visible + .chip {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* "Showing 3 of 8 projects  Show all projects" */
+.filter-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: var(--text-muted);
+  font-size: var(--size-caption);
+  line-height: var(--line-caption);
+}
+
+.filter-result p {
+  margin: 0;
+}
+
+/* A button that looks like a link (it does something, so it's a button) */
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--link-hover);
+}
+
+/* The list of projects: a column of cards with a gap between them */
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+  list-style: none;
+  padding: 0;
+}
+
+.project {
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface);
+}
+
+.project h3,
+.project p {
+  margin: 0;
+}
+
+.project-category {
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+  font-size: var(--size-caption);
+  line-height: var(--line-caption);
+}
+
+/* The "hidden" attribute hides projects that don't match the filter.
+   This makes sure no other display rule can show them again. */
+[hidden] {
+  display: none !important;
+}
+
+/* Contact form (v0.3)
+   Figma: "Contact form / Default", "Error" and "Success".
+   Each field is a Flexbox column with a small gap; the whole form is a
+   column with a bigger gap. The gaps replace fiddly margins. */
+
+/* 542px wide, as in Figma, so the intro text wraps with the fields */
+#contact-start,
+.contact-success {
+  max-width: 34rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: 100%;
+}
+
+.field label,
+.field p {
+  margin: 0;
+}
+
+/* Labels use the h4 text style */
+.field label {
+  color: var(--heading);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-h4);
+  font-size: var(--size-h4);
+  line-height: var(--line-h4);
+}
+
+.helper {
+  color: var(--text-muted);
+  font-size: var(--size-caption);
+  line-height: var(--line-caption);
+}
+
+/* Box model: padding inside the border, border around it */
+input,
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+textarea {
+  height: 9.375rem; /* 150px */
+  resize: vertical;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  border-color: var(--primary);
+}
+
+/* A field with an error gets a thicker border in the error colour.
+   contact.js sets aria-invalid, which also tells screen readers. */
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border: 2px solid var(--error);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  color: var(--error);
+  font-size: var(--size-caption);
+  line-height: var(--line-caption);
+}
+
+.button-primary {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.75rem 1.375rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-h4);
+  font-size: var(--size-h4);
+  line-height: var(--line-h4);
+  cursor: pointer;
+}
+
+.button-primary:hover {
+  color: var(--on-primary);
+  background-color: var(--link-hover);
+}
+
+.contact-success .icon-large {
+  color: var(--success);
 }
