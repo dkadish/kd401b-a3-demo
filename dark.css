@@ -1,5 +1,6 @@
 /* Dark colour scheme
-   Colours from the Figma file (A3 Example v0.2, "Colour test / Dark").
+   Colours from the Figma file (A3 Example v0.3, Design System page,
+   "Tokens: light and dark mode").
    Same variable names as light.css, only the values change. */
 
 :root {
@@ -13,4 +14,13 @@
      gets 10% lighter instead of darker */
   --link: hsl(223 55% 71%);
   --link-hover: hsl(223 55% 81%);
+
+  /* New in v0.3, for the contact form and the project filter.
+     In dark mode the primary colour is light, so the text on it is dark. */
+  --surface: #1c1f26;
+  --border: #444a55;
+  --primary: #8ea5de;
+  --on-primary: #18223f;
+  --error: #f4a3a0;
+  --success: #7fd1a8;
 }

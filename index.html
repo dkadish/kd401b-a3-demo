@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio: [Insert Name Here]</title>
     <script src="script.js" type="module"></script>
+    <script src="filter.js" type="module"></script>
+    <script src="contact.js" type="module"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,20 +20,26 @@
   </head>
 
   <body>
+    <!-- First thing on the page, so keyboard users can jump past the
+         header and navigation. Hidden until it gets keyboard focus. -->
+    <a class="skip-link" href="#main">Skip to main content</a>
+
     <header>
       <h1>Blog Site Title</h1>
-      <nav>
+      <nav aria-label="Main">
         <ul>
-          <li><a href=".">Home</a></li>
-          <li><a href=".">About</a></li>
-          <li><a href=".">Contact</a></li>
+          <!-- aria-current tells screen readers which page this is.
+               style.css uses the same attribute to style it. -->
+          <li><a href="." aria-current="page">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
       <button id="theme">Dark Mode</button>
       <button id="reading">Reading Mode</button>
     </header>
 
-    <main>
+    <main id="main">
       <!-- Blog Post 1 -->
       <article>
         <h2>Title of the First Blog Post</h2>
@@ -110,6 +118,419 @@
           </figure>
         </section>
       </article>
+
+      <!-- Projects, with a filter (v0.3)
+           The chips are radio buttons, because only one can be chosen at a
+           time. Each one is a real input with a label: the input is hidden
+           visually, and the label is styled as the chip. That way keyboard
+           and screen reader support comes for free. -->
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+
+        <fieldset class="filter" id="filter">
+          <legend>Show projects in</legend>
+          <div class="chips">
+            <input
+              class="chip-input"
+              type="radio"
+              name="category"
+              id="filter-all"
+              value="all"
+              checked
+            />
+            <label class="chip" for="filter-all">
+              <svg
+                class="icon"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              All projects
+              <svg
+                class="icon icon-check"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </label>
+            <input
+              class="chip-input"
+              type="radio"
+              name="category"
+              id="filter-ux"
+              value="ux"
+            />
+            <label class="chip" for="filter-ux">
+              <svg
+                class="icon"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <circle cx="9" cy="7" r="4" />
+              </svg>
+              UX design
+              <svg
+                class="icon icon-check"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </label>
+            <input
+              class="chip-input"
+              type="radio"
+              name="category"
+              id="filter-visual"
+              value="visual"
+            />
+            <label class="chip" for="filter-visual">
+              <svg
+                class="icon"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"
+                />
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+              </svg>
+              Visual design
+              <svg
+                class="icon icon-check"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </label>
+            <input
+              class="chip-input"
+              type="radio"
+              name="category"
+              id="filter-code"
+              value="code"
+            />
+            <label class="chip" for="filter-code">
+              <svg
+                class="icon"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m16 18 6-6-6-6" />
+                <path d="m8 6-6 6 6 6" />
+              </svg>
+              Code
+              <svg
+                class="icon icon-check"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- role="status": screen readers read out the new count when it changes -->
+        <div class="filter-result">
+          <p id="filter-count" role="status">Showing all 8 projects</p>
+          <!-- A button, not a link: it does something instead of going somewhere -->
+          <button class="link-button" id="filter-reset" type="button" hidden>
+            Show all projects
+          </button>
+        </div>
+
+        <ul class="projects" id="project-list">
+          <li class="project" data-category="ux">
+            <h3>Kiosk ordering screen</h3>
+            <p>Making a café's self-service kiosk quicker for regulars.</p>
+            <p class="project-category">UX design</p>
+          </li>
+          <li class="project" data-category="visual">
+            <h3>Café menu posters</h3>
+            <p>A poster series that matches the kiosk's colours and type.</p>
+            <p class="project-category">Visual design</p>
+          </li>
+          <li class="project" data-category="code">
+            <h3>This portfolio site</h3>
+            <p>Semantic HTML, CSS custom properties and a little JavaScript.</p>
+            <p class="project-category">Code</p>
+          </li>
+          <li class="project" data-category="ux">
+            <h3>Library app onboarding</h3>
+            <p>Fewer steps between downloading the app and borrowing a book.</p>
+            <p class="project-category">UX design</p>
+          </li>
+          <li class="project" data-category="code">
+            <h3>Keyboard instrument</h3>
+            <p>A web page you play with your computer keyboard.</p>
+            <p class="project-category">Code</p>
+          </li>
+          <li class="project" data-category="visual">
+            <h3>Fjord colour system</h3>
+            <p>A calm palette with light and dark modes that pass WCAG AA.</p>
+            <p class="project-category">Visual design</p>
+          </li>
+          <li class="project" data-category="ux">
+            <h3>Bike share usability test</h3>
+            <p>Five users, one rental flow and a list of fixes.</p>
+            <p class="project-category">UX design</p>
+          </li>
+          <li class="project" data-category="code">
+            <h3>Pointer sound shape</h3>
+            <p>
+              A shape whose note gets louder the faster you move through it.
+            </p>
+            <p class="project-category">Code</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Contact form (v0.3)
+           Sends the message with Formspree, so it works on GitHub Pages
+           without a server. Replace YOUR_FORM_ID with the ID from your own
+           Formspree form. -->
+      <section id="contact" aria-labelledby="contact-heading">
+        <div id="contact-start">
+          <h2 id="contact-heading">Get in touch</h2>
+          <p>
+            Want to talk about a project, a collaboration or an internship? Send
+            me a message and I'll get back to you.
+          </p>
+
+          <form
+            class="contact-form"
+            id="contact-form"
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST"
+          >
+            <!-- Every input has a label, connected by for and id.
+                 Helper text and errors are connected with aria-describedby,
+                 so screen readers read them out with the field. -->
+            <div class="field">
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" autocomplete="name" />
+            </div>
+
+            <div class="field">
+              <label for="email">Your email</label>
+              <p class="helper" id="email-help">
+                So I can reply to you. I won't share it with anyone.
+              </p>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+                pattern=".+@.+\..+"
+                aria-describedby="email-help email-error"
+              />
+              <p class="error" id="email-error" hidden>
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" x2="12" y1="8" y2="12" />
+                  <line x1="12" x2="12.01" y1="16" y2="16" />
+                </svg>
+                <span class="error-text"></span>
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="message">Your message</label>
+              <p class="helper" id="message-help">
+                A few lines about your project or question is enough.
+              </p>
+              <textarea
+                id="message"
+                name="message"
+                required
+                aria-describedby="message-help message-error"
+              ></textarea>
+              <p class="error" id="message-error" hidden>
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" x2="12" y1="8" y2="12" />
+                  <line x1="12" x2="12.01" y1="16" y2="16" />
+                </svg>
+                <span class="error-text"></span>
+              </p>
+            </div>
+
+            <button class="button-primary" type="submit">
+              Send message
+              <svg
+                class="icon"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"
+                />
+                <path d="M20.7 3.3 9.34 14.66" />
+              </svg>
+            </button>
+
+            <p class="error" id="send-error" role="alert" hidden>
+              <svg
+                class="icon"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" x2="12" y1="8" y2="12" />
+                <line x1="12" x2="12.01" y1="16" y2="16" />
+              </svg>
+              <span class="error-text"></span>
+            </p>
+          </form>
+        </div>
+
+        <!-- Replaces the form after sending, so the visitor isn't left hanging -->
+        <div class="contact-success" id="contact-success" hidden>
+          <svg
+            class="icon icon-large"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <path d="m16 9-5.5 5.5L8 12" />
+          </svg>
+          <h2 tabindex="-1" id="success-heading">
+            Thanks, your message is on its way
+          </h2>
+          <p>
+            I'll reply to <span id="success-email">you</span> within three
+            working days. While you wait, have a look at what I've been working
+            on.
+          </p>
+          <p><a href="#projects">See my projects</a></p>
+        </div>
+      </section>
 
       <!-- Optional: Sidebar with related content -->
       <aside>

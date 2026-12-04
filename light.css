@@ -1,5 +1,6 @@
 /* Light colour scheme
-   Colours from the Figma file (A3 Example v0.2, "Colour test / Light").
+   Colours from the Figma file (A3 Example v0.3, Design System page,
+   "Tokens: light and dark mode").
    This file only defines the palette. style.css applies it to the page,
    so dark.css can swap in a new palette without changing anything else. */
 
@@ -14,4 +15,12 @@
      just 10% darker */
   --link: hsl(225 46% 33%);
   --link-hover: hsl(225 46% 23%);
+
+  /* New in v0.3, for the contact form and the project filter */
+  --surface: #ffffff; /* inside of inputs and unselected chips */
+  --border: #d9dde5; /* edges of inputs and chips */
+  --primary: #374f98; /* the send button and the selected chip */
+  --on-primary: #ffffff; /* text and icons on top of --primary */
+  --error: #b42318; /* error messages and the invalid field's border */
+  --success: #1f7a4d; /* the "message sent" icon */
 }
